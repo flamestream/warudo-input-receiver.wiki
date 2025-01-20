@@ -56,8 +56,9 @@ Before that, the asset will need to record your character holding the prop.
 Select a suitable pose that holds the device and/or use IK to position hands around it.
 
 When `💾 Save State` is clicked, the following will be recorded:
+- Hand position for both hands
+- Prop position relative to both hands and the character
 - Finger rotations
-- Prop location relative to the the hands
 
 After giving control to your character, you may choose a new idle pose.  
 The recorded position vs. the new idle pose may have an unwanted offset. To fix this, you may move the `🔥🎮 Mover` asset to reposition it to a more suitable location.
