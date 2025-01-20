@@ -22,8 +22,8 @@ Here is a general table for which channels tracks which popular devices
 <p align="center"><img src="https://github.com/user-attachments/assets/c482a6d1-9101-4896-8664-3f215e00a742" width="800" /></p>
 
 > [!TIP]
-> One instance of the emitter can only emit one device.   
-> For multiple devices emitting at the same time, you may run multiple instances of the progeam emitting at different ports, or combine them into a single virtual gamepad.
+> The emitter can only wait signals of a single device per channel.   
+> To listen to more devices, you may run multiple instances of the program emitting at different ports, or combine them into a single virtual gamepad.
 
 # Choosing a Compatible Receiver Asset
 Each channel have their own corresponding Receiver Asset. In this guide, we'll be using an `🔥FS GameInput Receiver`.  
