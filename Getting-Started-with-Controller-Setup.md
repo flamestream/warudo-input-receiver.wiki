@@ -2,7 +2,8 @@
 Head to the [Steam Workshop Item ](https://steamcommunity.com/sharedfiles/filedetails/?id=3279857531) and subscribe to it.  
 It will add to your Warudo app new Assets and Nodes.
 
-<p align="center"><img src="https://github.com/user-attachments/assets/a8501d90-e77a-469c-ace9-b0846154bb98" width="800" /></p>
+<p align="center"><img width="1902" height="1011" alt="image" src="https://github.com/user-attachments/assets/196abe24-276c-47b9-b757-cfd9a1d14d36" width="800" /></p>
+
 
 # Installing and Using the Emitter
 The plug-in does not work on its own. It needs an emitter that would send it device signals.  
