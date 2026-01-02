@@ -2,7 +2,7 @@
 Head to the [Steam Workshop Item ](https://steamcommunity.com/sharedfiles/filedetails/?id=3279857531) and subscribe to it.  
 It will add to your Warudo app new Assets and Nodes.
 
-<p align="center"><img width="1902" height="1011" alt="image" src="https://github.com/user-attachments/assets/196abe24-276c-47b9-b757-cfd9a1d14d36" width="800" /></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/196abe24-276c-47b9-b757-cfd9a1d14d36" width="800" /></p>
 
 
 # Installing and Using the Emitter
@@ -14,11 +14,15 @@ Here is a general table for which channels tracks which popular devices
 
 | Compatible Devices | Channel | 
 | ------------------ | ------- |
-| Nintendo Switch Pro Controller | GameInput (Low level)
+| Nintendo Switch Pro Controller | DirectInput, GameInput (Low level)
 | New Xbox Controllers (One, Series X, Series S) | GameInput (High level)
-| Xbox-compatible Controllers | GameInput (High level)
+| Xbox-compatible Controllers | XInput, GameInput (High level)
 | PS4, PS5 Controllers | DirectInput
 | Wheel, hand brakes, shifters, pedal | DirectInput
+
+> [!TIP]
+> You can divert input signal to other channels with some programs if your device is not detected.
+> For example, reWASD can be used to make the Nintendo Switch controller behave like an Xbox controller and have it be listenable from the XInput channel.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/c482a6d1-9101-4896-8664-3f215e00a742" width="800" /></p>
 
@@ -34,10 +38,15 @@ Ensure that the port is matching the one shown in the application.
 
 # Configuring Device Signals
 
-## Generating from Profile
-Popular profiles are available to be generated. Even if your device is not exactly listed there, it is recommended to start with one that looks similar and edit from there.
+## Importing from Bound Prop
+The prop that you are using may come with signal settings. In that scenario, using the import function will automatically read them and configure the signals and even possibly finger animations.
 
-<p align="center"><img src="https://github.com/user-attachments/assets/5934708a-2749-435a-9c4a-1c91201eaf87" width="400" /></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/23799678-3c4a-42e8-9c43-3d8324f92591" width="400" /></p>
+
+## Generating from Template
+If not available from the prop, popular templates are available to be generated. Even if your device is not exactly listed there, it is recommended to start with one that looks similar and edit from there.
+
+<p align="center"><img src="https://github.com/user-attachments/assets/fe422719-6ccc-4955-8c2f-43d1e76efd10" width="400" /></p>
 
 ## Testing and Seeking Signals
 Individual signals can be tested directly on the asset. For each signal, a 🌑 icon can be seen at the left. It will turn to a 🌕 icon when activity is detected.
