@@ -1,5 +1,3 @@
-# Creating Prop and Finger Animations for Warudo
-
 This guide will walk you through creating interactive controller prop animations and finger animations for Warudo using Unity and UMotion Pro.
 
 ## Prerequisites
