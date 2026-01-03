@@ -1,9 +1,11 @@
-This guide will walk you through creating interactive controller prop animations and finger animations for Warudo using Unity and uMotion Pro.
+# Creating Prop and Finger Animations for Warudo
+
+This guide will walk you through creating interactive controller prop animations and finger animations for Warudo using Unity and UMotion Pro.
 
 ## Prerequisites
 
 - **Unity Editor** (with Warudo SDK project)
-- **uMotion Pro** - Animation editor plugin for Unity
+- **UMotion Pro** - Animation editor plugin for Unity
 - **FS Controller Toolbox** - Unity Editor tools (provided in this project)
 - **Prop Prefab** named Prop.prefab
 - **Humanoid Character Prefab**
@@ -11,12 +13,12 @@ This guide will walk you through creating interactive controller prop animations
 ## Project Setup
 
 1. Open your Warudo SDK Unity project
-2. Import the **uMotion Pro** package from the Asset Store
+2. Import the **UMotion Pro** package from the Asset Store
 3. Copy the `FS Controller Toolbox` folder to your project's `Assets/` directory
 
 ## Part 1: Prop Setup with Animator
 
-The prop setup involves creating an Animator component with multiple **additive animation layers**, each controlling a different button or input on the controller.
+The prop setup involves creating an Animator component with multiple **additive animation layers**, each controlling a different interactive element on the controller (such as buttons, sticks, or triggers).
 
 > [!NOTE]
 > Before starting, ensure your `Prop.prefab` contains a rigged 3D model with bones for the hands/fingers that will be animated. The prefab should already exist in your project.
@@ -33,7 +35,7 @@ The prop setup involves creating an Animator component with multiple **additive 
 For each interactive element on your controller, create a separate additive layer:
 
 1. Open the Animator Controller
-2. For each button/input (e.g., A, B, X, Y, D-Pad directions, triggers, sticks):
+2. For each button/input (e.g., A, B, X, Y, D-Pad directions, bumpers, triggers, sticks):
    - Click the **+** button in the Layers panel
    - Name the layer (e.g., "A", "B", "X", "Y", "ZL", "ZR", "D1", "D2", etc.)
    - Set the **Blending** mode to **Additive**
@@ -41,70 +43,66 @@ For each interactive element on your controller, create a separate additive laye
 > [!NOTE]
 > Each layer's weight will be controlled at runtime by Warudo. A weight of 0 means the button is not pressed (animation inactive), and a weight of 1 means the button is fully pressed (animation fully applied).
 
-> 🖼️ **Image placeholder**: Animator Controller with multiple additive layers
+<p align="center"><img src="https://github.com/user-attachments/assets/176a3001-0043-4a5a-b911-f8c8f548076d" width="600" /></p>
 
 ## Part 2: Finger Animation Creation
 
-### Step 1: Load the uMotion Project
+### Step 1: Load the UMotion Project
 
-1. Open the **uMotion Clip Editor**
+1. Open the **UMotion Clip Editor** (Window → UMotion Editor → Clip Editor)
 2. Navigate to File → Open Project
 3. Load `FS Controller Toolbox/umotion-normalized-project.asset`
 
-> 📹 **Video placeholder**: Opening the uMotion project
+<p align="center"><img src="https://github.com/user-attachments/assets/dfbd1851-9b66-46ed-8e07-7e2a6013b41d" width="600" /></p>
 
 ### Step 2: Set Up Scene for Animation Editing
 
-To edit animations in uMotion, you need to set up a humanoid character holding the prop:
+To edit animations in UMotion, you need to set up a humanoid character holding the prop:
 
 1. Drag your **Humanoid Character Prefab** into the scene
-2. Attach the **Prop.prefab** to the character's hand (as a child of the hand bone)
-3. Open the **uMotion Pose Editor** window (Window → uMotion → Pose Editor)
+2. Position your **Prop.prefab** in front of the character where it will be held in a neutral pose
+3. Open the **UMotion Pose Editor** window (Window → UMotion Editor → Pose Editor)
 4. In the Pose Editor, find the **"Select a GameObject to animate"** field at the top
 5. Drag the **character's root GameObject** from the Scene Hierarchy into this text field
 
-> [!IMPORTANT]
-> You're animating the character's fingers/hands, not the prop itself. The prop provides the context for where the fingers should be positioned.
-
-> 🖼️ **Image placeholder**: uMotion Pose Editor with the GameObject selection field highlighted
+<p align="center"><img src="https://github.com/user-attachments/assets/dd5d81af-e5f7-4f54-830d-de5430c1daed" width="600" /></p>
 
 Once selected:
 - The Pose Editor will display the bone hierarchy
 - You can now select and manipulate bones
 - The Clip Editor will show the timeline and keyframes
 
-> 🖼️ **Image placeholder**: uMotion Pose Editor showing controller bone hierarchy
+<p align="center"><img src="https://github.com/user-attachments/assets/d33de4f0-6c33-4ab1-a515-0d698016373b" width="600" /></p>
 
 ### Step 3: Edit Animation Clips
 
-1. In the **uMotion Clip Editor**, browse through the available clips (left panel)
-2. Select a clip to edit (e.g., "SWPro Btn A Hover.anim")
+1. In the **UMotion Clip Editor**, browse through the available clips (left panel)
+2. Select a clip to edit (e.g., "SWPro Base (Hold Controller).anim")
 3. Use the timeline to navigate to the frame you want to edit
 4. Select finger/hand bones in the Pose Editor or Scene view
 5. Use the transform tools to pose the fingers (rotate joints to create the desired hand position)
 6. Press `M` to create a keyframe for the selected bones at the current timeline position
 
-> [!TIP]
-> Select multiple bones at once (Ctrl+Click) to pose multiple fingers together, then press `M` to keyframe them all.
-
 > [!WARNING]
 > - Animations must have a minimum of 2 frames.
-> - Finger movements must stay within humanoid muscle limits. uMotion does not restrict bone rotations during editing, but will clamp values to valid ranges when exporting. If fingers appear to "snap" or behave unexpectedly in Warudo, the animation may have exceeded humanoid limits.
+> - Finger movements must stay within humanoid muscle limits. UMotion does not restrict bone rotations during editing, but will clamp values to valid ranges when exporting.
 
-> 📹 **Video placeholder**: Demonstrating finger posing in uMotion
+> [!TIP]
+> To verify your animation will export accurately when mapped to muscle ranges, export it and then re-import it. If the imported clip matches the original exactly, it's valid.
 
 ### Step 4: Export Animation Clips
 
-1. After editing, click the **Export** button in the uMotion Clip Editor
-2. Clips will be exported to the folder configured in uMotion's export settings
-3. Verify the exported `.anim` files appear in your Unity Project pane
-4. **Important**: Ensure the export folder matches the path defined in **FS Toolbox → Configure → Animation Clips Path**. If they don't match, either update the uMotion export path or move the files to the correct location.
+1. Ensure the export folder in UMotion matches the **Animation Clips Path** defined in **FS Toolbox → Configure**
+2. In the UMotion Clip Editor, go to **File → Export → All Clips**
+
+<p align="center"><img src="https://github.com/user-attachments/assets/a798b22d-3568-495c-8c3a-4ab90687a36a" width="600" /></p>
+
 
 ### Step 5: Build Animation Mods for Warudo
 
 1. **Generate mod assets** from your animation clips:
    - Go to **FS Toolbox → Generate Mod Assets From Animation Clips**
-   - This creates Warudo-compatible asset files from your Unity animation clips
+   - This creates project folders for each animation mod
 
 2. **Configure animation hierarchy** (defines which animations reference/build upon others):
    - Go to **FS Toolbox → Configure → Animation Reference Tree**
@@ -112,9 +110,11 @@ Once selected:
 
 3. **Build and export** the animation mods:
    - Go to **FS Toolbox → Build Animation Mods...**
-   - This packages everything and exports `.warudo` files to your configured export path
+   - The tool will automatically create additive animations by combining each animation with its reference animation
+   - Packages everything and exports `.warudo` files to your configured export path
+   - Your UMotion project remains untouched
 
-> 🖼️ **Image placeholder**: FS Toolbox build process window
+<p align="center"><img src="https://github.com/user-attachments/assets/54dc22bc-37e8-4e2e-83ce-ba9ba42fb1ff" width="600" /></p>
 
 ## Part 3: Link Animations to Your Prop
 
@@ -131,11 +131,13 @@ This step connects your prop animations with the finger animations you created, 
    - Link the JSON file to the component
 
 > [!NOTE]
-> If the script is created for the first time, Unity needs to compile it. Run the tool again after compilation completes to finish the setup.
+> When running the setup for the first time, a dialog will appear asking you to run it a second time after script compilation completes.
 
-> 🖼️ **Image placeholder**: FS Toolbox → Setup Controller Prop menu
+<p align="center"><img src="https://github.com/user-attachments/assets/12f5afb2-eda9-4b71-aab2-39a874518dd8" width="300" /> <img src="https://github.com/user-attachments/assets/51d3dd5c-df8a-4ca2-a269-2cf71beeacb0" width="300" /></p>
 
 ### Step 2: Configure and Export JSON Settings
+
+You can embed Signal Definition data within your prop so users won't need to manually configure button mappings.
 
 1. **Build and test in Warudo**:
    - Build your prop mod (see Step 3 below)
@@ -155,8 +157,7 @@ This step connects your prop animations with the finger animations you created, 
    - Paste it into the `anim-settings.json` file (next to your `Prop.prefab`) to replace the template content
    - Save the file
 
-> [!NOTE]
-> **Why these steps?** The JSON file embeds your animation configuration directly into the prop, so users won't need to manually configure button mappings when they use your prop.
+<p align="center"><img src="https://github.com/user-attachments/assets/a118426d-4099-4276-a28b-24f9c15eb33a" width="400" /></p>
 
 ### Step 3: Build the Prop Mod
 
