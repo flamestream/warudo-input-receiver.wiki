@@ -1,5 +1,3 @@
-# Creating Prop and Finger Animations for Warudo
-
 This guide will walk you through creating interactive controller prop animations and finger animations for Warudo using Unity and UMotion Pro.
 
 ## Prerequisites
@@ -21,7 +19,7 @@ This guide will walk you through creating interactive controller prop animations
 The prop setup involves creating an Animator component with multiple **additive animation layers**, each controlling a different interactive element on the controller (such as buttons, sticks, or triggers).
 
 > [!NOTE]
-> Before starting, ensure your `Prop.prefab` contains a rigged 3D model with bones for the hands/fingers that will be animated. The prefab should already exist in your project.
+> The `Prop.prefab` should contain your controller's 3D model (the physical controller object). The finger/hand bones you'll be animating are part of the humanoid character rig, not the prop itself. Ensure both assets are ready in your project before proceeding.
 
 ### Step 1: Set Up the Animator Component
 
@@ -60,14 +58,17 @@ For each interactive element on your controller, create a separate additive laye
 To edit animations in UMotion, you need to set up a humanoid character holding the prop:
 
 1. Drag your **Humanoid Character Prefab** into the scene
-2. Position your **Prop.prefab** in front of the character where it will be held in a neutral pose
+2. Place the **Prop.prefab** into the scene and position it in front of the character at an appropriate holding location
 3. Open the **UMotion Pose Editor** window (Window → UMotion Editor → Pose Editor)
-4. In the Pose Editor, find the **"Select a GameObject to animate"** field at the top
-5. Drag the **character's root GameObject** from the Scene Hierarchy into this text field
+4. In the Pose Editor, locate the **"Select a GameObject to animate"** field at the top
+5. Drag the **character's root GameObject** from the Scene Hierarchy into this field
+
+> [!IMPORTANT]
+> You are animating the character's finger and hand bones, not the prop. The prop serves as a visual reference for hand positioning during animation creation.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/dd5d81af-e5f7-4f54-830d-de5430c1daed" width="600" /></p>
 
-Once selected:
+Once the character is selected:
 - The Pose Editor will display the bone hierarchy
 - You can now select and manipulate bones
 - The Clip Editor will show the timeline and keyframes
@@ -137,60 +138,82 @@ This step connects your prop animations with the finger animations you created, 
 
 ### Step 2: Configure and Export JSON Settings
 
-You can embed Signal Definition data within your prop so users won't need to manually configure button mappings.
+The `anim-settings.json` file can store pre-configured Signal Definition data, allowing end users to load your prop with all button mappings already set up.
 
-1. **Build and test in Warudo**:
-   - Build your prop mod (see Step 3 below)
-   - Load your prop mod and animation mods into Warudo
+**Workflow Overview:** This is an iterative process where you'll build the prop, test it in Warudo, refine the configuration, then rebuild.
+
+1. **Initial prop build**:
+   - Build your prop mod using the template JSON (see Step 3 for build instructions)
+   - Load the prop mod and animation mods into Warudo
    - Add the Input Receiver Asset to your scene
-   - Configure signal definitions and test each button:
-     - Verify prop animations play correctly
-     - Verify finger animations trigger properly
-     - Adjust transition timings if needed
 
-2. **Export the configuration**:
-   - In Warudo, navigate to **Input Receiver Asset → Signal Definition → Quick Setup → Definition from Prop Generator → Export Signal Definition**
-   - This generates a JSON string containing all your animation mappings and settings
+2. **Configure and test**:
+   - Set up signal definitions for each button/input
+   - Test each button to verify:
+     - Prop animations blend correctly
+     - Finger animations trigger at appropriate times
+     - Transition timings feel responsive
+   - Make adjustments as needed
 
-3. **Update the JSON file in Unity**:
-   - Copy the exported JSON string
-   - Paste it into the `anim-settings.json` file (next to your `Prop.prefab`) to replace the template content
-   - Save the file
+3. **Export the configuration**:
+   - Navigate to **Input Receiver Asset → Signal Definition → Quick Setup → Definition from Prop Generator → Export Signal Definition**
+   - Copy the generated JSON string
+
+4. **Update and rebuild**:
+   - Return to Unity and paste the JSON into the `anim-settings.json` file (located next to your `Prop.prefab`)
+   - Replace the entire template content with your exported configuration
+   - Save the file and rebuild the prop mod (Step 3)
 
 <p align="center"><img src="https://github.com/user-attachments/assets/a118426d-4099-4276-a28b-24f9c15eb33a" width="400" /></p>
 
 ### Step 3: Build the Prop Mod
 
-After updating your `anim-settings.json` with the exported configuration:
+Build the prop whenever you create it for the first time or after updating the `anim-settings.json` configuration:
 
-1. In Unity, select your `Prop.prefab` in the Project pane
-2. Go to **Warudo → Build Prop** (or the appropriate build menu in the Warudo SDK)
-3. The prop will be exported as a `.warudo` file to your configured prop export path
-4. Verify the prop mod file was created successfully
+1. Select your `Prop.prefab` in the Unity Project pane
+2. Navigate to **Warudo → Build Prop** (or use the build menu provided by the Warudo SDK)
+3. The build process will export a `.warudo` file to your configured export path
+4. Confirm the build completed successfully by checking the output directory
 
 > [!NOTE]
 > Props are packaged as `.warudo` mod files, just like animations. The prop mod includes the 3D model, Animator Controller, and the embedded `anim-settings.json` configuration.
 
 ## Part 4: Distribute Your Mods
 
-To use your animated prop in Warudo, users need both:
-- **The prop mod** (a `.warudo` file containing the 3D model, Animator Controller, and `anim-settings.json`)
-- **The animation mods** (multiple `.warudo` files, one for each finger animation)
+A complete animated prop package requires the following components:
+- **Prop mod** (`.warudo` file): Contains the 3D model, Animator Controller, and `anim-settings.json` configuration
+- **Animation mods** (multiple `.warudo` files): One file per finger animation
 
-All of these files must be placed in Warudo's mods directory:
-- Windows: `[Warudo Install]/Warudo_Data/StreamingAssets/[Props|Character Animations]`
-- Or via Steam Workshop (automatic installation)
+**Installation locations:**
+- Prop mod: `[Warudo Install]/Warudo_Data/StreamingAssets/Props/`
+- Animation mods: `[Warudo Install]/Warudo_Data/StreamingAssets/CharacterAnimations/`
+- Steam Workshop: Automatic installation when users subscribe
 
 ### Publishing to Steam Workshop
 
-When publishing your prop to the Steam Workshop:
-1. Bundle both the prop mod and all animation mods into a **single workshop item**
-2. This ensures users automatically get all required files when they subscribe
-3. Include clear instructions in the workshop description about how to use the Input Receiver Asset
+Recommended approach for distribution:
+
+1. Create a single workshop item containing both the prop mod and all associated animation mods
+2. This bundled approach ensures users receive all required files upon subscription
+3. In the workshop item description:
+   - Clearly indicate that the FS Input Receiver plugin is required
+   - Provide setup instructions for configuring the Input Receiver Asset
+   - List all included animations and their functions
 
 ### Alternative Distribution
 
-If distributing outside the workshop:
-- Provide all mod files in a single package
-- Include installation instructions for placing files in Warudo's mods directory
-- Specify that the FS Input Receiver plugin must be installed
+For distribution outside the Steam Workshop:
+
+1. **Package structure:**
+   - Organize all mod files in a clearly labeled archive
+   - Include separate folders for prop and animation files
+   - Provide a README with version information
+
+2. **Installation instructions:**
+   - Document the exact file paths for manual installation
+   - List the FS Input Receiver plugin as a prerequisite
+   - Include troubleshooting steps for common issues
+
+3. **Dependencies:**
+   - Clearly state that the FS Input Receiver plugin must be installed
+   - Provide links to obtain the plugin
