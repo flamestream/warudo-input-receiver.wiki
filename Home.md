@@ -1,3 +1,9 @@
-This is a repository of guides and resources related to the plug-in.
+Welcome to the **FS Input Receiver** documentation hub! This wiki provides comprehensive guides and resources for using the Warudo plugin to integrate input devices into your VTubing workflow.
 
-* [Getting Started with Controller Setup](https://github.com/flamestream/warudo-input-receiver/wiki/Getting-Started-with-Controller-Setup) - This guide highlights the functions and particularities of the Gamepad Receiver Assets. 
+## 📚 User Guides
+
+### Getting Started
+* **[Getting Started with Controller Setup](https://github.com/flamestream/warudo-input-receiver/wiki/Getting-Started-with-Controller-Setup)** - Learn how to configure and use the Gamepad Receiver Asset, including setup, button mapping, and troubleshooting.
+
+### Content Creation
+* **[Creating Your Own Controller Animations](https://github.com/flamestream/warudo-input-receiver/wiki/Creating-Prop-and-Finger-Animations-for-Warudo)** - A complete guide to creating interactive controller props with finger animations using Unity, UMotion Pro, and the FS Controller Toolbox.
