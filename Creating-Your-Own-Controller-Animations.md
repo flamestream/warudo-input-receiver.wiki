@@ -95,6 +95,12 @@ Once the character is selected:
 > [!TIP]
 > To verify your animation will export accurately when mapped to muscle ranges, export it and then re-import it. If the imported clip matches the original exactly, it's valid.
 
+> [!TIP]
+> Controller prop animations only play during Play mode, which is incompatible with UMotion. To preview different button states while animating, use Unity's Timeline feature to scrub through the prop's animation states by dragging the playhead across the timeline.
+
+<p align="center"><img src="https://github.com/user-attachments/assets/f0f4c212-2463-4e79-9379-27bbf784026b" width="600" /></p>
+
+
 ### Step 4: Export Animation Clips
 
 1. Ensure the export folder in UMotion matches the **Animation Clips Path** defined in **FS Toolbox → Configure**
