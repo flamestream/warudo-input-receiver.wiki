@@ -6,4 +6,4 @@ Welcome to the **FS Input Receiver** documentation hub! This wiki provides compr
 * **[Getting Started with Controller Setup](https://github.com/flamestream/warudo-input-receiver/wiki/Getting-Started-with-Controller-Setup)** - Learn how to configure and use the Gamepad Receiver Asset, including setup, button mapping, and troubleshooting.
 
 ### Content Creation
-* **[Creating Your Own Controller Animations](https://github.com/flamestream/warudo-input-receiver/wiki/Creating-Prop-and-Finger-Animations-for-Warudo)** - A complete guide to creating interactive controller props with finger animations using Unity, UMotion Pro, and the FS Controller Toolbox.
+* **[Creating Your Own Controller Animations](https://github.com/flamestream/warudo-input-receiver/wiki/Creating-Your-Own-Controller-Animations)** - A complete guide to creating interactive controller props with finger animations using Unity, UMotion Pro, and the FS Controller Toolbox.
