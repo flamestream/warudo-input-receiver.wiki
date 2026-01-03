@@ -1,3 +1,5 @@
+# Creating Prop and Finger Animations for Warudo
+
 This guide will walk you through creating interactive controller prop animations and finger animations for Warudo using Unity and UMotion Pro.
 
 ## Prerequisites
@@ -58,13 +60,17 @@ For each interactive element on your controller, create a separate additive laye
 To edit animations in UMotion, you need to set up a humanoid character holding the prop:
 
 1. Drag your **Humanoid Character Prefab** into the scene
-2. Place the **Prop.prefab** into the scene and position it in front of the character at an appropriate holding location
-3. Open the **UMotion Pose Editor** window (Window → UMotion Editor → Pose Editor)
-4. In the Pose Editor, locate the **"Select a GameObject to animate"** field at the top
-5. Drag the **character's root GameObject** from the Scene Hierarchy into this field
+2. Set the character to a neutral holding pose (typically created in your 3D modeling application)
+3. Place the **Prop.prefab** into the scene and position it at the character's hands in the appropriate holding location
+4. Open the **UMotion Pose Editor** window (Window → UMotion Editor → Pose Editor)
+5. In the Pose Editor, locate the **"Select a GameObject to animate"** field at the top
+6. Drag the **character's root GameObject** from the Scene Hierarchy into this field
 
 > [!IMPORTANT]
 > You are animating the character's finger and hand bones, not the prop. The prop serves as a visual reference for hand positioning during animation creation.
+
+> [!TIP]
+> Save your Unity scene at this point to preserve your setup. This allows you to quickly resume work if the scene resets during operations such as mod building.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/dd5d81af-e5f7-4f54-830d-de5430c1daed" width="600" /></p>
 
