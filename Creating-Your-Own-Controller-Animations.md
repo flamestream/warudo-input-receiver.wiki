@@ -223,6 +223,9 @@ A complete animated prop package requires the following components:
 - Animation mods: `[Warudo Install]/Warudo_Data/StreamingAssets/CharacterAnimations/`
 - Steam Workshop: Automatic installation when users subscribe
 
+> [!WARNING]
+> Ensure that all animations referenced in the signal definitions are bundled. If any are missing, no animations will work.
+
 ### Publishing to Steam Workshop
 
 Recommended approach for distribution:
