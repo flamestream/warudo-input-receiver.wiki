@@ -1,9 +1,12 @@
 This guide will walk you through creating interactive controller prop animations and finger animations for Warudo using Unity and UMotion Pro.
 
+> [!NOTE]
+> UMotion Pro is optional if you already have finger animations available. You may skip the animation creation steps and proceed directly to the build process.
+
 ## Prerequisites
 
 - **Unity Editor** (with Warudo SDK project)
-- **UMotion Pro** - Animation editor plugin for Unity
+- **UMotion Pro** (optional) - Animation editor plugin for Unity
 - **FS Controller Toolbox** - Unity Editor tools (provided in this project)
 - **Prop Prefab** named Prop.prefab
 - **Prop Animation Clips** - Individual animation clips for each moving component of the prop (buttons, sticks, triggers)
@@ -50,6 +53,8 @@ For each interactive element on your controller, create a separate additive laye
 <p align="center"><img src="https://github.com/user-attachments/assets/176a3001-0043-4a5a-b911-f8c8f548076d" width="600" /></p>
 
 ## Part 2: Finger Animation Creation
+
+This section demonstrates using UMotion to create finger animations in Unity. If finger animations are already available, you may skip to Step 4 and copy them directly to the designated folder.
 
 ### Step 1: Load the UMotion Project
 
