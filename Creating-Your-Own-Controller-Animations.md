@@ -6,7 +6,9 @@ This guide will walk you through creating interactive controller prop animations
 - **UMotion Pro** - Animation editor plugin for Unity
 - **FS Controller Toolbox** - Unity Editor tools (provided in this project)
 - **Prop Prefab** named Prop.prefab
+- **Prop Animation Clips** - Individual animation clips for each moving component of the prop (buttons, sticks, triggers)
 - **Humanoid Character Prefab**
+- **Character Neutral Pose Animation** - Animation clip showing the character holding the prop in a neutral position
 
 ## Project Setup
 
@@ -33,10 +35,14 @@ The prop setup involves creating an Animator component with multiple **additive 
 For each interactive element on your controller, create a separate additive layer:
 
 1. Open the Animator Controller
-2. For each button/input (e.g., A, B, X, Y, D-Pad directions, bumpers, triggers, sticks):
+2. For each prop animation clip:
    - Click the **+** button in the Layers panel
-   - Name the layer (e.g., "A", "B", "X", "Y", "ZL", "ZR", "D1", "D2", etc.)
+   - Name the layer to match the button/input (e.g., "A", "B", "X", "Y", "ZL", "ZR", "D1", "D2", etc.)
    - Set the **Blending** mode to **Additive**
+   - Create a state using the animation clip by dragging the `.anim` file from the Project pane into the state machine
+
+> [!IMPORTANT]
+> Layer name chosen is important, as Warudo uses these names to control the corresponding animations at runtime.
 
 > [!NOTE]
 > Each layer's weight will be controlled at runtime by Warudo. A weight of 0 means the button is not pressed (animation inactive), and a weight of 1 means the button is fully pressed (animation fully applied).
@@ -58,11 +64,22 @@ For each interactive element on your controller, create a separate additive laye
 To edit animations in UMotion, you need to set up a humanoid character holding the prop:
 
 1. Drag your **Humanoid Character Prefab** into the scene
-2. Set the character to a neutral holding pose (typically created in your 3D modeling application)
-3. Place the **Prop.prefab** into the scene and position it at the character's hands in the appropriate holding location
-4. Open the **UMotion Pose Editor** window (Window → UMotion Editor → Pose Editor)
-5. In the Pose Editor, locate the **"Select a GameObject to animate"** field at the top
-6. Drag the **character's root GameObject** from the Scene Hierarchy into this field
+2. Apply the neutral holding pose to the character:
+   - Drag your **Character Neutral Pose Animation** clip onto the character in the Scene Hierarchy
+   - Unity will automatically create an Animator component and a corresponding `.controller` file
+   - Open the Animation window (Window → Animation → Animation)
+   - Verify the neutral pose animation is applied to the character
+   - Enable preview mode by clicking the **Preview** button
+   - If the Preview button is greyed out, ensure:
+     - The character GameObject is selected in the Scene Hierarchy
+     - The Animator Controller file is selected in the Project pane
+3. Place the **Prop.prefab** into the scene
+4. Position the prop at the character's hands to match the neutral holding pose:
+   - Use the Transform tools to align the prop with the character's grip
+   - Adjust positioning until the prop sits naturally in the character's hands
+5. Open the **UMotion Pose Editor** window (Window → UMotion Editor → Pose Editor)
+6. In the Pose Editor, locate the **"Select a GameObject to animate"** field at the top
+7. Drag the **character's root GameObject** from the Scene Hierarchy into this field
 
 > [!IMPORTANT]
 > You are animating the character's finger and hand bones, not the prop. The prop serves as a visual reference for hand positioning during animation creation.
@@ -111,15 +128,22 @@ Once the character is selected:
 
 ### Step 5: Build Animation Mods for Warudo
 
-1. **Generate mod assets** from your animation clips:
-   - Go to **FS Toolbox → Generate Mod Assets From Animation Clips**
-   - This creates project folders for each animation mod
+1. **Prepare the neutral pose animation**:
+   - Copy your **Character Neutral Pose Animation** clip to the **Animation Clips Path** folder (configured in **FS Toolbox → Configure**)
+   - This ensures the base pose is included and referenced when building animation mods
 
 2. **Configure animation hierarchy** (defines which animations reference/build upon others):
    - Go to **FS Toolbox → Configure → Animation Reference Tree**
    - Set up parent-child relationships (e.g., "Press" animations reference "Hover" animations)
 
-3. **Build and export** the animation mods:
+3. **Generate mod assets** from your animation clips:
+   - Go to **FS Toolbox → Generate Mod Assets From Animation Clips**
+   - This creates project folders for each animation mod
+
+> [!NOTE]
+> Re-run **Generate Mod Assets From Animation Clips** whenever you export new or updated animation clips from UMotion to ensure all changes are included in the build.
+
+4. **Build and export** the animation mods:
    - Go to **FS Toolbox → Build Animation Mods...**
    - The tool will automatically create additive animations by combining each animation with its reference animation
    - Packages everything and exports `.warudo` files to your configured export path
