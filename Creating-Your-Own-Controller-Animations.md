@@ -7,11 +7,15 @@ This guide will walk you through creating interactive controller prop animations
 
 - **Unity Editor** (with Warudo SDK project)
 - **UMotion Pro** (optional) - Animation editor plugin for Unity
-- **FS Controller Toolbox** - Unity Editor tools (provided in this project)
+- **FS Controller Toolbox** - Unity Editor tools (available at https://github.com/flamestream/warudo-input-receiver/releases/latest)
 - **Prop Prefab** named Prop.prefab
 - **Prop Animation Clips** - Individual animation clips for each moving component of the prop (buttons, sticks, triggers)
 - **Humanoid Character Prefab**
 - **Character Neutral Pose Animation** - Animation clip showing the character holding the prop in a neutral position
+
+
+> [!TIP]
+> There is a demo Prop project with animations that can be referred to at https://github.com/flamestream/warudo-input-receiver/releases/latest
 
 ## Project Setup
 
