@@ -11,7 +11,6 @@ This guide will walk you through creating interactive controller prop animations
 - **Prop Prefab** named Prop.prefab
 - **Prop Animation Clips** - Individual animation clips for each moving component of the prop (buttons, sticks, triggers)
 - **Humanoid Character Prefab**
-- **Character Neutral Pose Animation** - Animation clip showing the character holding the prop in a neutral position
 
 
 > [!TIP]
