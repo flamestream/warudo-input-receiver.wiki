@@ -242,6 +242,14 @@ Recommended approach for distribution:
    - Provide setup instructions for configuring the Input Receiver Asset
    - List all included animations and their functions
 
+> [!WARNING]
+> When bundling animations with the prop for Steam Workshop distribution, you must update the animation resource paths in the `anim-settings.json` file:
+>
+> - Change from: `character-animation://data/CharacterAnimations/**`
+> - Change to: `character-animation://workshop/WORKSHOP_ID/CharacterAnimations/**`
+>
+> Replace `WORKSHOP_ID` with your actual Steam Workshop item ID. You may need to create the workshop item first to obtain this ID before finalizing the configuration.
+
 ### Alternative Distribution
 
 For distribution outside the Steam Workshop:
