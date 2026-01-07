@@ -81,6 +81,7 @@ To edit animations in UMotion, you need to set up a humanoid character holding t
    - If the Preview button is greyed out, ensure:
      - The character GameObject is selected in the Scene Hierarchy
      - The Animator Controller file is selected in the Project pane
+2a. Alternatively, create your neutral pose with UMotion
 3. Place the **Prop.prefab** into the scene
 4. Position the prop at the character's hands to match the neutral holding pose:
    - Use the Transform tools to align the prop with the character's grip
@@ -260,13 +261,7 @@ For distribution outside the Steam Workshop:
 1. **Package structure:**
    - Organize all mod files in a clearly labeled archive
    - Include separate folders for prop and animation files
-   - Provide a README with version information
 
-2. **Installation instructions:**
-   - Document the exact file paths for manual installation
-   - List the FS Input Receiver plugin as a prerequisite
-   - Include troubleshooting steps for common issues
-
-3. **Dependencies:**
+2. **Dependencies:**
    - Clearly state that the FS Input Receiver plugin must be installed
    - Provide links to obtain the plugin
