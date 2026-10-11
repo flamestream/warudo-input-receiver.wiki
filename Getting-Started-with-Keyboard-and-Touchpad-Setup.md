@@ -1,8 +1,6 @@
-# Getting Started with Keyboard and Touchpad / Mouse Setup
-
 This guide walks you through setting up real-time physical keyboard typing and mouse/touchpad tracking in Warudo using **FS Input Receiver v6.0+** and **FS Input Device Emitter v6.0+**.
 
-With this setup, your avatar will type on a 3D keyboard in real time, seamlessly glide their hand over to the touchpad or mouse when you move your cursor, and naturally return to typing rest when you stop moving your mouse.
+With this setup, your avatar will type on a 3D keyboard in real time, seamlessly glide their hand over to the touchpad when you move your cursor, and naturally return to typing rest when you stop moving your mouse.
 
 [![Watch the video](https://youtube.com)](https://youtu.be/eeC-XO7POlk)
 
