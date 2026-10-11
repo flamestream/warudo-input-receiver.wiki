@@ -46,6 +46,9 @@ Add a new **🔥 FS Keyboard Receiver** asset to your scene (Under `Add Asset (+
 3. Click `🔰 Setup from Character Pose`
    - This will record your hand positions to setup your keyboard
 
+> [!TIP]
+> Make sure motion or hand tracking is temporarily paused/off so your avatar remains still while recording the pose.
+
 ### 2. Creating your keyboard layout
 
 Now that we have a neutral pose, we can add a keyboard layout around it. Let's generate one based on preset.
@@ -69,7 +72,7 @@ The generated keyboard is likely to not be exactly where you want. So we'll need
 
 <img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/28267599-ea3f-45a0-a48d-037a07d71712" />
 
-The keyboard may be too flat for for setup, I personally prefer it to be slightly angled.
+The keyboard may be too flat for your setup, I personally prefer it to be slightly angled.
 It's possible to position it around the world by editing the `⚓-🔥⌨️ Root` asset's transforms.
 However, the new location will not be recorded once you toggle it on/off. To record it:
 
@@ -78,10 +81,10 @@ However, the new location will not be recorded once you toggle it on/off. To rec
 
 <img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/f7d38c1e-98d4-495b-923c-1607942be5fe" />
 
-### 3. Moving the hand and fingers
+### 4. Moving the hand and fingers
 
 You'll notice that when you enable the keyboard asset (both at Main Properties and Basic Setup) the keys light up when you're typing, but the hands are not moving. You'll need to define coordinates for each keys on the generated keyboard.
-Thankfully, you don't need to do that yourself. The can be generated based on the keyboard layout defined earlier.
+Thankfully, you don't need to do that yourself. They can be generated based on the keyboard layout defined earlier.
 
 1. Navigate to `Finger & Hand Movement` > `Finger Movement Definitions` > `✨ Key Movement Generator`
 2. Click `✨ Auto-Generate from Floating Keys`
@@ -101,32 +104,59 @@ By defining where the bottom of the fingers are, the generator will provide bett
 <img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/b75d669d-69b2-47bb-9138-b9166f39b945" />
 
 > [!NOTE]
-> You can adjust each key positions individually following a generation if there is one you're very particular about
- of the Finger Movement section showing finger animation slots and active key indicators.*
+> You can adjust individual key positions following a generation if there is one you're very particular about
 
 ---
 
 # Step 3: Setting up the Touchpad
 
-Add a new **🔥 FS Pointer Receiver** asset to your scene (`Add Asset` → `🔥 FS Pointer Receiver`).
+Add a new **🔥 FS Pointer Receiver** asset to your scene (Under `Add Asset (+)` →  `🔥 FS Input`).
 
 <!-- 📸 IMAGE PLACEHOLDER: Adding 🔥 FS Pointer Receiver in Warudo asset menu -->
-> 📷 **Image Placeholder**: *Screenshot showing "🔥 FS Pointer Receiver" being selected in the Warudo Asset creation menu.*
+> 📷 **Image Placeholder**: *Screenshot showing "🔥 FS Pointer Receiver" being selected and added in the Warudo Asset creation menu.*
 
-### 1. Basic Setup
-1. Select your active **Character**.
-2. Set the UDP **Port** to `40610`.
-3. Set **Tracked Hand** to `Right Hand` (or `Left Hand` if you use your left hand for touchpad/mouse navigation).
+### 1. Initial Setup
+1. In the asset inspector under **Basic Setup**, register your **Character**.
+2. Under **Active Hand Setup**, verify `Right Handed` is set according to which hand you use for your touchpad or mouse
+   - Toggle it on for right-hand tracking, or off if you use your left hand
 
-### 2. Touchpad Surface Calibration
-1. In the **Screen / Surface** section, adjust the surface bounds gizmos:
-   - **Origin Point**: Top-left corner of your virtual laptop touchpad or mousepad.
-   - **Opposite Diagonal Point**: Bottom-right corner.
-   - **Normal Point**: Orientation facing upward along the desk plane.
-2. The avatar's hand will now correspond 1:1 with cursor movement over that desk area.
+### 2. Creating your touchpad surface
 
-<!-- 📸 IMAGE PLACEHOLDER: Pointer Receiver surface calibration gizmo aligned to a touchpad prop on the desk -->
-> 📷 **Image Placeholder**: *Screenshot of the visual surface calibration gizmo (Origin, Diagonal, Normal) aligned over the virtual touchpad prop on the desk.*
+Now that the character is assigned, we need a surface representing the touchpad. Just like the keyboard, we can automatically generate one placed naturally next to the keyboard:
+
+1. Navigate to `Drawing Screen Setup` > `Screen Auto-Setup`
+2. Set `Auto-Setup Mode` preset to `Flat Surface`
+   - This automatically calculates a horizontal surface at your avatar's natural elbow height on their active hand side
+3. Click `Auto-Setup Screen Mapping`
+4. Toggle `Drawing Screen Setup` > `Show Screen on Enable` on. A procedural rectangular surface will appear on the desk
+
+<!-- 📸 IMAGE PLACEHOLDER: Drawing Screen Auto-Setup with Flat Surface selected and procedural surface appearing on desk -->
+> 📷 **Image Placeholder**: *Screenshot showing the Drawing Screen Setup section with the Flat Surface preset applied and the procedural touchpad surface visible on the desk.*
+
+### 3. Adjust generated touchpad
+
+The generated surface might need some repositioning or resizing to sit comfortably beside your keyboard.
+
+1. Navigate to `Drawing Screen Setup` > `Screen Transform`
+2. Use Visual Setup to adjust the surface's position and size relative to your desk and character
+3. `✅ Apply transforms` to save the state
+
+*(Optional)* You can customize the look of the touchpad under `Drawing Screen Setup` > `Drawing Screen Appearance`. Tweaking corner radius, border thickness, or fill colors lets you match the styling of your desk or keyboard.
+
+<!-- 📸 IMAGE PLACEHOLDER: Visual Setup on Screen Transform adjusting touchpad position on desk -->
+> 📷 **Image Placeholder**: *Screenshot showing Visual Setup active on Screen Transform, adjusting the location of the touchpad surface next to the keyboard.*
+
+### 4. Moving the hand & cursor tracking
+
+Now let's test moving the hand across the touchpad:
+
+1. Enable the pointer asset (both at Main Properties and under `Basic Setup` → `Enable`)
+2. Move your mouse or swipe across your physical touchpad. Your avatar's hand will glide over the virtual touchpad in real time!
+   - If the wrist angle or palm rotation feels slightly off, you can adjust the base hand pose under `Hand Movement` > `Mouse Mode` > `Transform`
+   - The plugin automatically handles dynamic forearm and body rotation, keeping reaching natural and preventing elbow popping
+
+<!-- 📸 IMAGE PLACEHOLDER: Avatar hand positioned over procedural touchpad surface tracking cursor movement -->
+> 📷 **Image Placeholder**: *Screenshot showing the avatar's hand resting over the virtual touchpad surface tracking cursor movement.*
 
 ---
 
