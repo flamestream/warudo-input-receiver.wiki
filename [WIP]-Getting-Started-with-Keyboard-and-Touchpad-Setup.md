@@ -1,11 +1,9 @@
 > [!NOTE]
 > This page is still a WORK IN PROGRESS
 
-This guide walks you through setting up real-time physical keyboard typing and mouse/touchpad tracking in Warudo using **FS Input Receiver v6.0+** and **FS Input Device Emitter v6.0+**.
+This guide walks you through setting up your Warudo character to emulate a desktop environment.
 
-With this setup, your avatar will type on a 3D keyboard in real time, seamlessly glide their hand over to the touchpad when you move your cursor, and naturally return to typing rest when you stop moving your mouse.
-
-[![Watch the video](https://youtube.com)](https://youtu.be/eeC-XO7POlk)
+With this setup, your character will type on a 3D keyboard in real time, seamlessly glide their hand over to the touchpad when you move your cursor, and naturally return to typing rest when you stop moving your mouse.
 
 ---
 
@@ -14,92 +12,101 @@ With this setup, your avatar will type on a 3D keyboard in real time, seamlessly
 Before starting, ensure you have the following installed:
 
 1. **Warudo 0.15.1+**: Update Warudo to the latest version.
-2. **FS Input Receiver Plugin**: Subscribe to the plugin on the [Steam Workshop Item](https://steamcommunity.com/sharedfiles/filedetails/?id=3279857531).
-3. **FS Input Device Emitter**: Download the latest release (`v6.0+`) from the [Emitter Project Page](https://github.com/flamestream/input-device-emitter/releases/latest).
-4. **Demo Finger Animations (Recommended)**: Subscribe to the [Demo Animations on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3817573521).
-5. **Desk & Props**: A virtual desk prop, keyboard prop, and laptop/touchpad prop in your Warudo scene.
-
-<!-- 📸 IMAGE PLACEHOLDER: Steam Workshop item for FS Input Receiver and Demo Animations subscription page -->
-> 📷 **Image Placeholder**: *Screenshot of the Steam Workshop page showing FS Input Receiver and the Demo Animations pack subscribed in Warudo.*
+2. **FS Input Receiver Plugin**: Subscribe to the [Steam Workshop Item](https://steamcommunity.com/sharedfiles/filedetails/?id=3279857531).
+3. **FS Input Device Emitter**: Download the latest release from the [Emitter Project Page](https://github.com/flamestream/input-device-emitter/releases/latest).
+4. **Keyboard Desktop Pose and Hand Animations**: Subscribe to [the Steam Workshop Item](https://steamcommunity.com/sharedfiles/filedetails/?id=3817573521).
 
 ---
 
 # Step 1: Running the Input Emitter
 
+> [!NOTE]
+> **Antivirus Notice**: Windows Defender or your AV may flag the emitter because this app uses low-level Win32 hooks to detect global key and mouse events. You may need to click "More Info" -> "Run Anyway" or add an exclusion.
+
 The plugin does not capture physical Windows inputs directly; it listens to UDP packets broadcasted by **FS Input Device Emitter**.
 
-1. Extract the downloaded `FsInputEmitter-6.0.0.zip` to a folder.
+1. Extract the downloaded zip to a folder.
 2. Run `FsInputEmitter.exe`.
-3. Select both **Pointer (Mouse/Touchpad/Pen)** and **Keyboard**:
-   - **Pointer Channel**: Default port `40610` (`1P` stream)
-   - **Keyboard Channel**: Default port `40612` (`1K` stream)
+3. Select both **Pointer (Mouse & Pen)** and **Keyboard** tracking
 
-| Input Type | Default Port | Packet Tag |
-| :--- | :---: | :---: |
-| **Pointer (Touchpad / Mouse)** | `40610` | `1P` |
-| **Keyboard** | `40612` | `1K` |
+<img width="653" height="299" alt="image" src="https://github.com/user-attachments/assets/9b665574-66ce-4e16-a3c4-fe52e8164433" />
+
+---
+
+# Step 2: Setting up the Keyboard
+
+Add a new **🔥 FS Keyboard Receiver** asset to your scene (Under `Add Asset (+)` →  `🔥 FS Input`).
+
+<img width="801" height="506" alt="image" src="https://github.com/user-attachments/assets/b48e994b-f830-4a7c-8a55-4ad1332fbef8" />
+
+### 1. Initial Setup
+1. In the asset inspector under **Basic Setup**, register your **Character**.
+2. Under 🔰 Setup Character, set `Keyboard Neutral Pose` to `🔥 FS Generic KB !Base`
+   - Any pose where the character looks like it's resting over keys is fine
+3. Click `🔰 Setup from Character Pose`
+   - This will record your hand positions to setup your keyboard
+
+### 2. Creating your keyboard layout
+
+Now that we have a neutral pose, we can add a keyboard layout around it. Let's generate one based on preset.
+
+1. Navigate to `Floating Keys` > `Floating Key Layout` > Keys Layout Preset
+2. Choose a **Layout Preset** of your choice (it doesn't need to be the one matching your physical keyboard)
+3. Click `Apply Layout Preset`
+4. Toggle `Floating Keys` > `Enable Floating Keys` on. A set of keys should appear near the hands 
+
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/1813a904-20cb-4d03-a3e9-98e18995f135" />
+
+### 3. Adjust generated keyboard
+
+The generated keyboard is likely to not be exactly where you want. So we'll need to adjust its location.
+
+1. Navigate to `Floating Keys` > `Key Origins`
+2. Use Visual Setup to adjust keyboard location and size, relative to the hands
+   - Most keyboard layouts are bound to `Center Key Origin`
+   - Adjusting rotation is typically not done at this level; A later step will instruct where to do that
+3. `✅ Apply transforms` to save the state
+
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/28267599-ea3f-45a0-a48d-037a07d71712" />
+
+The keyboard may be too flat for for setup, I personally prefer it to be slightly angled.
+It's possible to position it around the world by editing the `⚓-🔥⌨️ Root` asset's transforms.
+However, the new location will not be recorded once you toggle it on/off. To record it:
+
+1. Navigate to `Basic Setup` > `Saved Data` > `Keyboard Rig Origin`
+2. Use visual setup and apply transform when finished adjusting.
+
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/f7d38c1e-98d4-495b-923c-1607942be5fe" />
+
+### 3. Moving the hand and fingers
+
+You'll notice that when you enable the keyboard asset (both at Main Properties and Basic Setup) the keys light up when you're typing, but the hands are not moving. You'll need to define coordinates for each keys on the generated keyboard.
+Thankfully, you don't need to do that yourself. The can be generated based on the keyboard layout defined earlier.
+
+1. Navigate to `Finger & Hand Movement` > `Finger Movement Definitions` > `✨ Key Movement Generator`
+2. Click `✨ Auto-Generate from Floating Keys`
+
+Now this will move the hand where the keys are, but they're quite offset.
+By defining where the bottom of the fingers are, the generator will provide better results
+
+1. Navigate to `Finger & Hand Movement` > `Finger Animations`
+2. Set animations to the corresponding `🔥 FS Generic KB` animations for the 10 fingers
+   - This is optional, but typically wanted, as a finger animation will move the tip of the finger further
+3. Navigate to `Finger & Hand Movement` > `Finger Movement Definitions` > `Key Movement Generator` > `Fingertip Offsets`
+4. Enter Visual Setup. If you defined an index finger animation, it will lock into that animation
+5. Move the visual anchor to the bottom of the tip of the index finger and apply the transform
+   - For most cases, it's good enough to define just that finger, but you also have the ability to set up each of them individually
+6. Click `✨ Auto-Generate from Floating Keys` once more
+
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/b75d669d-69b2-47bb-9138-b9166f39b945" />
 
 > [!NOTE]
-> **Antivirus Notice**: Windows Defender or your AV may flag the emitter because it uses low-level Win32 hooks (`WH_KEYBOARD_LL` and `WH_MOUSE_LL`) to detect global key and mouse events. You may need to click "More Info" -> "Run Anyway" or add an exclusion.
-
-<!-- 📸 IMAGE PLACEHOLDER: FsInputEmitter console running with Pointer (40610) and Keyboard (40612) active -->
-> 📷 **Image Placeholder**: *Screenshot of FsInputEmitter console window showing Pointer (port 40610) and Keyboard (port 40612) broadcasting.*
+> You can adjust each key positions individually following a generation if there is one you're very particular about
+ of the Finger Movement section showing finger animation slots and active key indicators.*
 
 ---
 
-# Step 2: Setting up the Keyboard Receiver
-
-Add a new **🔥 FS Keyboard Receiver** asset to your scene (`Add Asset` → `🔥 FS Keyboard Receiver`).
-
-<!-- 📸 IMAGE PLACEHOLDER: Adding 🔥 FS Keyboard Receiver asset in Warudo asset menu -->
-> 📷 **Image Placeholder**: *Screenshot showing "🔥 FS Keyboard Receiver" being selected and added in the Warudo Asset creation menu.*
-
-### 1. Basic Setup & Character Assignment
-1. In the asset inspector under **Basic Setup**, select your active **Character**.
-2. Verify the UDP **Port** is set to `40612`.
-
-### 2. Choosing a Keyboard Layout Preset
-Under **Virtual Keys**:
-1. Choose a **Layout Preset** matching your physical keyboard:
-   - `Standard Full (104-key)`
-   - `Compact Full (96%)`
-   - `Tenkeyless (80%)`
-   - `Compact (75%)`
-   - `Keychron Q11 Split (75%)`
-   - `Compact (65%)`
-   - `Compact (60%)`
-   - `Ergonomic Fanned Southpaw (96%)`
-2. Position the virtual keyboard root transform so the 3D keycaps align neatly with your desk or keyboard prop.
-3. You can customize the keycap appearance (border thickness, corner rounding, and active emissive glow color when pressed).
-
-<!-- 📸 IMAGE PLACEHOLDER: Keyboard Receiver Virtual Keys inspector with Layout Preset dropdown and 3D floating keys on desk -->
-> 📷 **Image Placeholder**: *Screenshot showing the Virtual Keys section with Layout Preset selection and 3D floating keys aligned over a keyboard prop on the desk.*
-
-### 3. Automatic Character Calibration (`Setup Character`)
-To make the avatar's hands reach the keys accurately without distorting arm posture:
-
-1. **Preconditions Checklist**:
-   - Turn **OFF** any motion or hand tracking temporarily (MediaPipe, Leap Motion, VR tracking). The avatar must remain still.
-   - Pose your avatar in a natural resting pose (hands hovering naturally over the keyboard home row).
-2. Expand **Setup Character** (`AutoSetup`).
-3. Click **Setup Character** (`AutoSetupFromCharacterPose`).
-4. Warudo will automatically compute the key reach origin, record the base hand posture, and set up the scale-invariant wrist reaching target.
-
-<!-- 📸 IMAGE PLACEHOLDER: Setup Character section with the "Setup Character" button highlighted and avatar hands resting over keys -->
-> 📷 **Image Placeholder**: *Screenshot of the "Setup Character" inspector section with the Auto Setup button and visual guide gizmos around the hands.*
-
-### 4. Binding Finger Animations
-Under **Finger Movement**:
-1. Click **Generate Bindings** to automatically assign each key on the layout to its natural typing finger (Thumb, Index, Middle, Ring, Pinky for both hands).
-2. Assign the typing animation clips (from the subscribed Demo Animations pack).
-3. Test by pressing keys on your physical keyboard: the virtual keys will light up and depress, and the avatar will strike the corresponding keys.
-
-<!-- 📸 IMAGE PLACEHOLDER: Finger Movement section showing key bindings and finger animation clips -->
-> 📷 **Image Placeholder**: *Screenshot of the Finger Movement section showing finger animation slots and active key indicators.*
-
----
-
-# Step 3: Setting up the Pointer / Touchpad Receiver
+# Step 3: Setting up the Touchpad
 
 Add a new **🔥 FS Pointer Receiver** asset to your scene (`Add Asset` → `🔥 FS Pointer Receiver`).
 
