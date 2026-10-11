@@ -14,11 +14,14 @@ Here is a general table for which channels tracks which popular devices
 
 | Compatible Devices | Channel | 
 | ------------------ | ------- |
-| Nintendo Switch Pro Controller | DirectInput, GameInput (Low level)
-| New Xbox Controllers (One, Series X, Series S) | GameInput (High level)
-| Xbox-compatible Controllers | XInput, GameInput (High level)
-| PS4, PS5 Controllers | DirectInput
-| Wheel, hand brakes, shifters, pedal | DirectInput
+| Xbox Controllers (One, Series X/S, 360) | XInput |
+| Xbox-compatible Controllers | XInput |
+| PS4, PS5 Controllers | DirectInput |
+| Nintendo Switch Pro Controller | DirectInput |
+| Wheel, hand brakes, shifters, pedal | DirectInput |
+
+> [!NOTE]
+> For all modern and legacy Xbox controllers, **XInput** is recommended. The GameInput channel is experimental.
 
 > [!TIP]
 > You can divert input signal to other channels with some programs if your device is not detected.
@@ -31,7 +34,7 @@ Here is a general table for which channels tracks which popular devices
 > To listen to more devices, you may run multiple instances of the program emitting at different ports, or combine them into a single virtual gamepad.
 
 # Choosing a Compatible Receiver Asset
-Each channel have their own corresponding Receiver Asset. In this guide, we'll be using an `🔥FS GameInput Receiver`.  
+Each channel has its own corresponding Receiver Asset (e.g. `🔥FS XInput Receiver`, `🔥FS DirectInput Receiver`, or `🔥FS GameInput Receiver`). In this guide, we'll be using an `🔥FS GameInput Receiver` as an example (the configuration process is identical across all controller receivers).  
 Ensure that the port is matching the one shown in the application.
 
 <p align="center"><img src="https://github.com/user-attachments/assets/05ab5964-4f80-4e87-9738-d06080f64e7a" width="800" /></p>
