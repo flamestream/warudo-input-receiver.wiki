@@ -1,6 +1,3 @@
-> [!NOTE]
-> This page is still a WORK IN PROGRESS
-
 This guide walks you through setting up your Warudo character to emulate a desktop environment.
 
 With this setup, your character will type on a 3D keyboard in real time, seamlessly glide their hand over to the touchpad when you move your cursor, and naturally return to typing rest when you stop moving your mouse.
