@@ -112,125 +112,102 @@ By defining where the bottom of the fingers are, the generator will provide bett
 
 Add a new **🔥 FS Pointer Receiver** asset to your scene (Under `Add Asset (+)` →  `🔥 FS Input`).
 
-<!-- 📸 IMAGE PLACEHOLDER: Adding 🔥 FS Pointer Receiver in Warudo asset menu -->
-> 📷 **Image Placeholder**: *Screenshot showing "🔥 FS Pointer Receiver" being selected and added in the Warudo Asset creation menu.*
+<img width="801" height="506" alt="image" src="https://github.com/user-attachments/assets/4e07b7ae-d9fd-455b-83e7-c9e68d1d0ccd" />
 
 ### 1. Initial Setup
-1. In the asset inspector under **Basic Setup**, register your **Character**.
-2. Under **Active Hand Setup**, verify `Right Handed` is set according to which hand you use for your touchpad or mouse
-   - Toggle it on for right-hand tracking, or off if you use your left hand
+1. Navigate to `Basic Setup`
+2. Register your **Character** and main **Display**
 
 ### 2. Creating your touchpad surface
 
-Now that the character is assigned, we need a surface representing the touchpad. Just like the keyboard, we can automatically generate one placed naturally next to the keyboard:
+If you enable the asset and its basic setup, you'll notice a screen in front of the character. Moving your cursor would move the hand on it.
+We want to adjust it so it behaves more like a touchpad.
 
-1. Navigate to `Drawing Screen Setup` > `Screen Auto-Setup`
-2. Set `Auto-Setup Mode` preset to `Flat Surface`
-   - This automatically calculates a horizontal surface at your avatar's natural elbow height on their active hand side
+1. Navigate to `Basic Setup` > `Screen Setup` > `Mapping Presets`
+2. Set `Auto-Setup Mode` to `Flat Surface`
 3. Click `Auto-Setup Screen Mapping`
-4. Toggle `Drawing Screen Setup` > `Show Screen on Enable` on. A procedural rectangular surface will appear on the desk
 
-<!-- 📸 IMAGE PLACEHOLDER: Drawing Screen Auto-Setup with Flat Surface selected and procedural surface appearing on desk -->
-> 📷 **Image Placeholder**: *Screenshot showing the Drawing Screen Setup section with the Flat Surface preset applied and the procedural touchpad surface visible on the desk.*
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/3cdc7634-c599-4903-8032-f790a6c9e6d5" />
 
 ### 3. Adjust generated touchpad
 
-The generated surface might need some repositioning or resizing to sit comfortably beside your keyboard.
+The generated screen will be positioned at a better location but further refinement is wanted.
+Also, we would want to to look more like a touchpad.
 
-1. Navigate to `Drawing Screen Setup` > `Screen Transform`
-2. Use Visual Setup to adjust the surface's position and size relative to your desk and character
-3. `✅ Apply transforms` to save the state
+1. Navigate to `Basic Setup` > `Screen Setup` > `Initial Transform`
+2. Enter Visual Setup
+3. Adjust position, tilt and scale of the screen, then `✅ Apply Transform`
+4. Navigate to `Basic Setup` > `Screen Setup` > `Appearance`
+5. Set Render Mode to `Outline`
+6. Adjust other properties such as Border thickness
 
-*(Optional)* You can customize the look of the touchpad under `Drawing Screen Setup` > `Drawing Screen Appearance`. Tweaking corner radius, border thickness, or fill colors lets you match the styling of your desk or keyboard.
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/cb4e9f62-170f-4ab4-89d5-41b45182837a" />
 
-<!-- 📸 IMAGE PLACEHOLDER: Visual Setup on Screen Transform adjusting touchpad position on desk -->
-> 📷 **Image Placeholder**: *Screenshot showing Visual Setup active on Screen Transform, adjusting the location of the touchpad surface next to the keyboard.*
+### 4. Fine-tuning the hand
 
-### 4. Moving the hand & cursor tracking
+The setup is visually ready, but the hand on the touchpad is a little strange, still. Let's adjust its behaviour.
 
-Now let's test moving the hand across the touchpad:
+1. Navigate to `Hand Movement` > `🖱️Mouse Mode`
+2. Enter Visual Setup
+3. Set an animation for the hovering hand
+   - Warudo comes with an animation that looks good enough named `040_0410`
+4. Move the anchor to position the hand so it hovers over the sphere
+   - It may appear pretty big, you can adjust the size of the sphere by editing `Advanced` > `Origin Indicator Sphere` > `Radius Factor`
+5. ✅ Apply Transform
 
-1. Enable the pointer asset (both at Main Properties and under `Basic Setup` → `Enable`)
-2. Move your mouse or swipe across your physical touchpad. Your avatar's hand will glide over the virtual touchpad in real time!
-   - If the wrist angle or palm rotation feels slightly off, you can adjust the base hand pose under `Hand Movement` > `Mouse Mode` > `Transform`
-   - The plugin automatically handles dynamic forearm and body rotation, keeping reaching natural and preventing elbow popping
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/e2a5fca4-271b-4fc4-8700-b8582f2e6465" />
 
-<!-- 📸 IMAGE PLACEHOLDER: Avatar hand positioned over procedural touchpad surface tracking cursor movement -->
-> 📷 **Image Placeholder**: *Screenshot showing the avatar's hand resting over the virtual touchpad surface tracking cursor movement.*
+6. Navigate to `Hand Movement` > `🖱️Mouse Mode` > Active State
+7. Enable the state
+8. Enter Visual Setup
+9. Set an animation for the hovering hand
+   - Warudo comes with an animation that looks good enough named `040_0372`
+10. Move the anchor to position the hand so it hits the sphere
+11. ✅ Apply Transform
+
+<img width="455" height="326" alt="image" src="https://github.com/user-attachments/assets/9b7b0038-0086-4183-9635-fd91ef991cd9" />
 
 ---
 
 # Step 4: Connecting the Multi-Input Coordinator
 
-If you leave both the Keyboard Receiver and Pointer Receiver controlling hands independently, they will compete for ownership of the character's Right Hand IK.
+If you leave both the Keyboard Receiver and Pointer Receiver controlling hands independently, they will compete for ownership of the character's Right Hand IK. That's why you might have noticed that one of the hand never goes back on the keyboard anymore.
 
 The **🔥 FS Multi-Input Coordinator** solves this by acting as an intelligent conductor: it arbitrates hand IK ownership smoothly and manages transition animations between devices.
 
-### 1. Adding the Coordinator Asset
-1. Click `Add Asset` → select **🔥 FS Multi-Input Coordinator**.
-2. In the inspector under **Basic Setup**:
-   - **Character**: Select your active Character.
-   - **Keyboard Receiver**: Select your `🔥 FS Keyboard Receiver`.
-   - **Mouse Receiver**: Select your `🔥 FS Pointer Receiver`.
-   - **Enable Registered Receivers**: Set to `On`.
-   - **Enable Hands**: Set to `On`.
+Add a new *🔥 FS Multi-Input Coordinator** asset to your scene (Under `Add Asset (+)` →  `🔥 FS Input`).
 
-> [!NOTE]
-> Once registered with the coordinator, the individual `Enable` toggles on the Keyboard and Pointer receivers will automatically show that IK is delegated to the coordinator. The coordinator controls when each device has custody of the hands.
+<img width="801" height="506" alt="image" src="https://github.com/user-attachments/assets/44e25eec-f8b2-4dc7-9aaa-a187aca748ba" />
 
-<!-- 📸 IMAGE PLACEHOLDER: Multi-Input Coordinator Basic Setup section showing Character, Keyboard Receiver, and Mouse Receiver linked -->
-> 📷 **Image Placeholder**: *Screenshot of the Multi-Input Coordinator Basic Setup section showing Character, Keyboard Receiver, and Mouse Receiver assigned.*
+### 1. Initial Setup
 
-### 2. Coordination Settings
-Under **Coordination Settings**:
-- **Coordination Mode**: Set to `Hybrid`.
-  - In `Hybrid` mode, the left hand remains dedicated to typing while the right hand independently glides between the keyboard and the touchpad/mouse.
-- **Active Transition**: Easing curve and duration when transitioning to an active device (default: `0.25s`, `OutCubic`).
-- **Inactive Transition**: Easing curve and duration when returning to resting pose (default: `0.35s`, `OutCubic`).
-- **Enable Inactivity Return**: Set to `On`.
-- **Return Target**: Set to `Keyboard`.
-- **Mouse Idle Timeout**: Set to `1.5s` – `2.0s`. (After 2 seconds without mouse/touchpad movement, the right hand automatically glides back to the keyboard home row).
-
-<!-- 📸 IMAGE PLACEHOLDER: Coordination Settings section with Hybrid mode, idle timeouts, and transition easings -->
-> 📷 **Image Placeholder**: *Screenshot showing Coordination Settings with Hybrid mode selected, Return Target set to Keyboard, and Mouse Idle Timeout configured.*
-
-### 3. Monitoring with the Live Status Dashboard
-Scroll down to the **Status Dashboard** section in the coordinator inspector. Here you will see real-time Markdown status:
-- **Connection Overview**: Shows connected child receivers and UDP states.
-- **Left Hand Status**: Displays active state (e.g. `Keyboard`).
-- **Right Hand Status**: Displays live arbitration (e.g. `Keyboard` when typing, transitioning to `Mouse` when moving cursor, and timer countdown to return).
-
-<!-- 📸 IMAGE PLACEHOLDER: Status Dashboard section showing live hand states and countdown timers -->
-> 📷 **Image Placeholder**: *Screenshot of the Status Dashboard showing active hand states (Left Hand: Keyboard, Right Hand: Mouse/Keyboard).*
+1. Disable `🔥 FS Keyboard Receiver`
+2. Disable `🔥 FS Pointer Receiver`
+3. Navigate to `🔥 FS Multi-Input Coordinator` > `Basic Setup`
+4. Register `Keyboard Receiver`
+5. Register `Mouse Receiver`
+6. Enable asset in `Main Properties`
+7. Turn on `Enable Registered Assets`
+8. Turn on `Enable Registered Asset Basic Setup`
 
 ---
 
-# Step 5: Live Testing & Fine-Tuning
+# Step 5: Fine-Tuning
 
-### 1. Test the Hybrid Flow
-1. **Type on Keyboard**: Start typing on your physical keyboard. Both hands will articulate naturally across the 3D keys.
-2. **Move Touchpad / Mouse**: Move your mouse or swipe your laptop touchpad. Notice how the right hand smoothly lifts off the keyboard and moves over the touchpad without snapping or popping.
-3. **Inactivity Return**: Stop moving the mouse. After the configured timeout (e.g. 2 seconds), the right hand will smoothly glide back to rest above the keyboard.
+There are many ways to further adjust the setup. Here are a few common settings:
 
-<!-- 📸 IMAGE PLACEHOLDER: Split comparison or animated GIF of avatar typing on keyboard vs hand moving to touchpad -->
-> 📷 **Image Placeholder**: *Animated GIF or side-by-side screenshots showing the avatar typing on the keyboard, transitioning the right hand to the touchpad, and gliding back to the home row.*
+## Dynamic Hand Rotation
 
----
+The hand is oriented the same way regardless of where it is on the display. This can lead to awkward wrist twist.
+This can be fixed by simply enabling `Dynamic Rotation`.
 
-# 🛠️ Troubleshooting & Tips
+https://github.com/user-attachments/assets/4d3a996c-cb55-4f80-904d-d38ec869a1b9
 
-### ❓ The avatar's hands snap into an unnatural pose or stretch into the floor
-- **Cause**: Hand tracking was active during the `Setup Character` step.
-- **Fix**: Temporarily turn off camera/motion tracking (MediaPipe, Leap Motion), put the avatar in its neutral sitting pose, and click **Setup Character** again.
+## Cursor Bounds
 
-### ❓ Keys are not responding or lighting up
-- **Cause**: Emitter port mismatch or emitter not running.
-- **Fix**: Check `FsInputEmitter.exe` console. Ensure port `40612` is active for keyboard and port `40610` is active for mouse. Confirm both ports match the numbers in the Warudo asset inspectors.
+Users of multiple screens can find themselves with hand moving out of the touchpad bounds. There are options to handle how it behave out of bounds, such as clamping.
 
-### ❓ Warning: "Conflict: Multiple receivers targeting Character's Hand IK without a coordinator"
-- **Cause**: Both the keyboard receiver and pointer receiver have direct hand tracking enabled without being linked to a coordinator.
-- **Fix**: Ensure both receivers are linked under **🔥 FS Multi-Input Coordinator**, and enable hands through the coordinator instead of enabling each receiver individually.
+https://github.com/user-attachments/assets/e8e88790-f094-4c0d-9892-7a6457637502
 
-### ❓ The right hand moves too quickly or snaps between keyboard and touchpad
-- **Cause**: Transition duration is set too low.
-- **Fix**: In the coordinator under **Coordination Settings**, increase **Switch Transition** duration to `0.35s` – `0.45s` with an `OutQuad` or `OutCubic` easing.
+
+
