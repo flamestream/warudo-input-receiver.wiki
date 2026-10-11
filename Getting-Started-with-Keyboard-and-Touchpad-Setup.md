@@ -4,10 +4,7 @@ This guide walks you through setting up real-time physical keyboard typing and m
 
 With this setup, your avatar will type on a 3D keyboard in real time, seamlessly glide their hand over to the touchpad or mouse when you move your cursor, and naturally return to typing rest when you stop moving your mouse.
 
-<a href="https://youtu.be/eeC-XO7POlk" target="_blank">
-  <img src="https://youtube.com" alt="Watch Video" style="width:100%; max-width:600px;" />
-</a>
-
+[![Watch the video](https://youtube.com)](https://youtu.be/eeC-XO7POlk)
 
 ---
 
