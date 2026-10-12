@@ -157,7 +157,7 @@ The setup is visually ready, but the hand on the touchpad is a little strange, s
 6. Navigate to `Hand Movement` > `🖱️Mouse Mode` > Active State
 7. Enable the state
 8. Enter Visual Setup
-9. Set an animation for the hovering hand
+9. Set an animation for the pressed hand
    - Warudo comes with an animation that looks good enough named `040_0372`
 10. Move the anchor to position the hand so it hits the sphere
 11. ✅ Apply Transform
